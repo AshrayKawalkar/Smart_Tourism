@@ -1,4 +1,6 @@
 package com.Ashray.Smart_Tourism.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.Ashray.Smart_Tourism.DTO.TravelRequest;
 import com.Ashray.Smart_Tourism.DTO.TravelResponce;
@@ -12,6 +14,8 @@ import java.util.Map;
 
 @Service
 public class AiService {
+
+    private static final Logger logger = LoggerFactory.getLogger(AiService.class);
 
     private final WebClient webClient;
 
@@ -29,12 +33,13 @@ public class AiService {
 
     public TravelResponce generateItinery(TravelRequest travelRequest) {
 
+        logger.info("Received request for location : {}", travelRequest.getLocation());
         String prompt = buildPrompt(travelRequest);
 
-        Map<String,Object> requestBody= Map.of(
-                "contents", new Object[] {
+        Map<String, Object> requestBody = Map.of(
+                "contents", new Object[]{
                         Map.of(
-                                "parts", new Object[] {
+                                "parts", new Object[]{
                                         Map.of(
                                                 "text", prompt
                                         )
@@ -42,16 +47,28 @@ public class AiService {
                         )
                 }
         );
+        try {
+            logger.info("Calling Gemini API....");
 
-        String response = webClient.post()
-                .uri(geminiApiUrl + "?key=" + geminiApiKey)
-                .header("Content-Type", "application/json")
-                .bodyValue(requestBody)
-                .retrieve()
-                .bodyToMono(String.class)
-                .block();
+            String response = webClient.post()
+                    .uri(geminiApiUrl + "?key=" + geminiApiKey)
+                    .header("Content-Type", "application/json")
+                    .bodyValue(requestBody)
+                    .retrieve()
+                    .bodyToMono(String.class)
+                    .block();
 
-        return extractedResponseContent(response);
+            logger.info("AI response received successfully");
+
+            return extractedResponseContent(response);
+        } catch (Exception e) {
+
+            logger.error("Error while calling Gemini API " , e);
+
+            throw new RuntimeException("Failed to generate itinerary. Please try again later.");
+        }
+
+
     }
 
     private TravelResponce extractedResponseContent(String response) {
