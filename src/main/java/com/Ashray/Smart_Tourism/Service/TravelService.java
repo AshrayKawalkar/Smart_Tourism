@@ -5,9 +5,12 @@ import com.Ashray.Smart_Tourism.DTO.TravelResponce;
 import com.Ashray.Smart_Tourism.Model.TravelPlan;
 import com.Ashray.Smart_Tourism.Repository.TravelPlanRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class TravelService {
@@ -42,4 +45,10 @@ public class TravelService {
 return responce;
 
     }
+
+    public Page<TravelPlan> getPlans(Pageable pageable) {
+        return travelPlanRepository.findAll(pageable);
+    }
+
+
 }

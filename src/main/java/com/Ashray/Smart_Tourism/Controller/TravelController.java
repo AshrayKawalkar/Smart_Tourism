@@ -2,13 +2,17 @@ package com.Ashray.Smart_Tourism.Controller;
 
 import com.Ashray.Smart_Tourism.DTO.TravelRequest;
 import com.Ashray.Smart_Tourism.DTO.TravelResponce;
+import com.Ashray.Smart_Tourism.Model.TravelPlan;
 import com.Ashray.Smart_Tourism.Service.AiService;
 import com.Ashray.Smart_Tourism.Service.TravelService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/travel")
@@ -23,4 +27,14 @@ public class TravelController {
      return   travelService.createPlan(travelRequest);
 
     }
+
+    @GetMapping("/history")
+   public ResponseEntity<Page<TravelPlan>> getHistory(Pageable pageable) {
+
+        Page<TravelPlan> plans = this.travelService.getPlans(pageable);
+
+        return  new ResponseEntity<>(plans, HttpStatus.OK);
+    }
+
 }
+

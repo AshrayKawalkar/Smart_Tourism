@@ -103,7 +103,7 @@ public class AiService {
 
         } catch (Exception e) {
 
-            // 🔥 FALLBACK RESPONSE (VERY IMPORTANT)
+
             return new TravelResponce(
                     "Unable to generate itinerary at the moment",
                     "",
