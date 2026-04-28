@@ -1,5 +1,6 @@
 package com.Ashray.Smart_Tourism.Controller;
 
+import com.Ashray.Smart_Tourism.DTO.LoginRequest;
 import com.Ashray.Smart_Tourism.Model.UserData;
 import com.Ashray.Smart_Tourism.Model.UserData;
 import com.Ashray.Smart_Tourism.Service.AuthService;
@@ -19,8 +20,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String email,
-                        @RequestParam String password) {
-        return authService.login(email, password);
+    public String login(@RequestBody LoginRequest loginRequest) {
+       return  authService.login(loginRequest.getEmail(), loginRequest.getPassword());
     }
 }
