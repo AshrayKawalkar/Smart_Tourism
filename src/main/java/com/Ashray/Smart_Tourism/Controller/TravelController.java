@@ -12,7 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.security.Principal;
 
 @RestController
 @RequestMapping("/api/travel")
@@ -22,16 +22,16 @@ public class TravelController {
 
 
     @PostMapping(value = "/plan" )
-    public TravelResponce cratePlan(@RequestBody TravelRequest travelRequest) {
+    public TravelResponce cratePlan(@RequestBody TravelRequest travelRequest, Principal principal) {
 
-     return   travelService.createPlan(travelRequest);
+     return   travelService.createPlan(travelRequest, principal.getName());
 
     }
 
     @GetMapping("/history")
-   public ResponseEntity<Page<TravelPlan>> getHistory(Pageable pageable) {
+   public ResponseEntity<Page<TravelPlan>> getHistory(Pageable pageable, Principal principal) {
 
-        Page<TravelPlan> plans = this.travelService.getPlans(pageable);
+        Page<TravelPlan> plans = this.travelService.getPlansByUser(principal.getName(), pageable);
 
         return  new ResponseEntity<>(plans, HttpStatus.OK);
     }

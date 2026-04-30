@@ -130,11 +130,12 @@ public class AiService {
         prompt.append("Interests: ").append(travelRequest.getIntrests()).append(". ");
 
 
-        prompt.append("\n\nIMPORTANT: Respond ONLY in valid JSON format. Do NOT add extra text.\n");
+        prompt.append("\n\nCRITICAL INSTRUCTION: ALL costs, prices, and budget estimates MUST be exclusively in Indian Rupees (INR / ₹). Do NOT use USD, IDR, or any other currency. Convert all local prices to INR.\n");
+        prompt.append("\nIMPORTANT: Respond ONLY in valid JSON format. Do NOT add extra text.\n");
 
         prompt.append("{\n");
         prompt.append("  \"itinerary\": \"Day-wise plan\",\n");
-        prompt.append("  \"estimatedCost\": \"Total cost\",\n");
+        prompt.append("  \"estimatedCost\": \"Total estimated cost exclusively in INR (₹)\",\n");
         prompt.append("  \"tips\": \"Travel tips\",\n");
         prompt.append("  \"food\": \"Food recommendations\"\n");
         prompt.append("}");

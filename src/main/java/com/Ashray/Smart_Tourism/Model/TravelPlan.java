@@ -1,5 +1,6 @@
 package com.Ashray.Smart_Tourism.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -24,4 +25,9 @@ public class TravelPlan {
     @Column(length = 5000)
     private String food;
     private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    @JsonIgnore
+    private UserData user;
 }
